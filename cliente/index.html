@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Smarthub · Área do cliente</title>
+<style>
+:root {
+  --bg: #f4f5f6; --surface: #ffffff; --line: #e1e5e8; --text: #2e2926; --text-2: #5d5853; --text-3: #8a8580;
+  --marca: #1f5e8c; --marca-soft: #e3edf5; --verde: #2e7d4f; --verde-soft: #e4f2e9; --aviso: #8a5a00; --aviso-soft: #fcf0db;
+  --erro: #b3261e; --sombra: 0 1px 2px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131416; --surface: #1c1e21; --line: #2e3135; --text: #eeedeb; --text-2: #c2bfba; --text-3: #8f8b86;
+  --marca: #6ea6d4; --marca-soft: #1b2d3d; --verde: #4cb57a; --verde-soft: #17301f; --aviso: #e7ad4b; --aviso-soft: #3a2c12; --erro: #ef7a72; --sombra: none; } }
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1c1e21; --line: #2e3135; --text: #eeedeb; --text-2: #c2bfba; --text-3: #8f8b86;
+  --marca: #6ea6d4; --marca-soft: #1b2d3d; --verde: #4cb57a; --verde-soft: #17301f; --aviso: #e7ad4b; --aviso-soft: #3a2c12; --erro: #ef7a72; --sombra: none; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+.barra { height: 5px; background: var(--marca); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; }
+.logo { height: 26px; display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo { filter: invert(1) brightness(1.6); } }
+:root[data-theme="dark"] .logo { filter: invert(1) brightness(1.6); }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+header .quem { margin-left: auto; text-align: right; font-size: 13px; color: var(--text-2); }
+header .quem b { display: block; color: var(--text); font-size: 14px; }
+.btn { font: inherit; font-size: 13px; color: var(--text-2); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.btn:hover { color: var(--text); border-color: var(--text-3); }
+.btn-pri { font: inherit; font-weight: 600; color: #fff; background: var(--marca); border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+.btn-pri:disabled, .btn:disabled { opacity: .55; cursor: default; }
+.btn-rfi { background: var(--verde); }
+h1 { font-size: 21px; margin: 0 0 4px; letter-spacing: -.01em; }
+.sub { color: var(--text-3); font-size: 13px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: var(--sombra); }
+.kpi .r { font-size: 12.5px; color: var(--text-2); } .kpi .v { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.filtros { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--text-2); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.proc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--sombra); }
+.proc-topo { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.proc h2 { font-size: 16px; margin: 0; }
+.proc .exp { color: var(--text-2); font-size: 13px; }
+.tag { margin-left: auto; display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--line); color: var(--text-2); white-space: nowrap; }
+.tag.ok { background: var(--verde-soft); color: var(--verde); } .tag.azul { background: var(--marca-soft); color: var(--marca); } .tag.aviso { background: var(--aviso-soft); color: var(--aviso); }
+.dados { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 14px; margin: 12px 0 4px; font-size: 13px; }
+.dados .r { color: var(--text-3); font-size: 12px; } .dados .v { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.etapas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.etapa { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
+.etapa b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+.etapa.feito { border-color: var(--verde); background: var(--verde-soft); }
+.etapa .d { font-variant-numeric: tabular-nums; color: var(--text-2); }
+.rels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+.rel { border-radius: 10px; padding: 10px 12px; background: var(--marca-soft); display: flex; flex-direction: column; gap: 6px; }
+.rel.rfi { background: var(--verde-soft); }
+.rel .t { font-weight: 650; font-size: 13px; } .rel .t span { font-weight: 700; color: #fff; background: var(--marca); border-radius: 5px; padding: 1px 6px; margin-right: 6px; font-size: 11.5px; }
+.rel.rfi .t span { background: var(--verde); }
+.rel .n { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); }
+.rel .n b { display: block; font-size: 16px; color: var(--text); font-variant-numeric: tabular-nums; }
+.rel .btn-pri { align-self: flex-start; }
+.sem-rel { margin-top: 10px; font-size: 12.5px; color: var(--text-3); }
+.vazio { text-align: center; color: var(--text-3); padding: 40px 12px; background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; }
+.tela-login { min-height: calc(100vh - 5px); display: grid; place-items: center; padding: 16px; }
+.caixa { width: 100%; max-width: 370px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px 22px; box-shadow: var(--sombra); }
+.caixa .logo { height: 30px; margin-bottom: 16px; }
+.caixa h2 { margin: 0 0 4px; font-size: 18px; } .caixa p { margin: 0 0 16px; color: var(--text-2); font-size: 14px; }
+.campo { display: block; margin-bottom: 12px; } .campo span { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 4px; }
+.campo input { width: 100%; font: inherit; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--text); }
+.caixa .btn-pri { width: 100%; padding: 11px; }
+.erro { color: var(--erro); font-size: 13px; min-height: 1.2em; margin-top: 8px; }
+.ok { color: var(--verde); font-size: 13px; }
+.modal-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: grid; place-items: center; padding: 16px; z-index: 10; }
+.modal-fundo .caixa { max-width: 380px; }
+footer { margin-top: 26px; text-align: center; font-size: 12px; color: var(--text-3); }
+@media (max-width: 560px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .kpi { padding: 10px; } .kpi .v { font-size: 20px; }
+  .etapas { grid-template-columns: 1fr; } .tag { margin-left: 0; } header .quem { margin-left: 0; text-align: left; width: 100%; } }
+</style>
+</head>
+<body>
+<div class="barra"></div>
+
+<div class="tela-login" id="telaLogin" hidden>
+  <form class="caixa" id="formLogin">
+    <img class="logo" src="../smarthub-logo.jpg" alt="Smarthub">
+    <h2>Área do cliente</h2>
+    <p>Acompanhe suas importações e baixe os relatórios.</p>
+    <label class="campo"><span>E-mail</span><input id="lEmail" type="email" autocomplete="username" required></label>
+    <label class="campo"><span>Senha</span><input id="lSenha" type="password" autocomplete="current-password" required></label>
+    <button class="btn-pri" type="submit" id="lEntrar">Entrar</button>
+    <div class="erro" id="lErro" role="alert"></div>
+    <p class="sub" style="margin:12px 0 0">Esqueceu a senha ou não tem acesso? Fale com a sua consultora Smarthub.</p>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <img class="logo" src="../smarthub-logo.jpg" alt="Smarthub">
+    <div class="quem"><b id="nomeCliente"></b><span id="emailUsuario"></span></div>
+    <div style="display:flex;gap:6px"><button class="btn" id="btnSenha">Trocar senha</button><button class="btn" id="btnSair">Sair</button></div>
+  </header>
+  <main id="conteudo"><div class="vazio">Carregando…</div></main>
+  <footer>Smarthub · informações de uso exclusivo do cliente</footer>
+</div>
+
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../smarthub-pvi.js?v=20261201"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const F2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const R = v => 'R$ ' + F2.format(v || 0);
+const F4 = v => v == null ? '—' : new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(v);
+const data = s => s ? `${String(s).slice(8, 10)}/${String(s).slice(5, 7)}/${String(s).slice(0, 4)}` : '—';
+const CFG = window.SMARTHUB_CONFIG || {};
+let sb, dados = null, filtro = 'andamento';
+
+function etapa(p) {
+  if (p.status === 'fechado' || p.entrega) return { k: 'entregue', nome: 'Entregue', cls: 'ok' };
+  if (p.chegada) return { k: 'desembaraco', nome: 'Chegou · desembaraço', cls: 'aviso' };
+  if (p.embarque) return { k: 'transito', nome: 'Em trânsito', cls: 'azul' };
+  return { k: 'aguardando', nome: 'Aguardando embarque', cls: '' };
+}
+function render() {
+  const el = $('#conteudo'), ps = dados.processos || [];
+  const andamento = ps.filter(p => etapa(p).k !== 'entregue');
+  const lista = filtro === 'andamento' ? andamento : ps;
+  const comRel = ps.filter(p => p.pvi || p.rfi).length;
+  el.innerHTML = `<h1>Suas importações</h1><div class="sub">Os valores dos relatórios são os da última versão liberada pela Smarthub.</div>
+    <div class="kpis"><div class="kpi"><div class="r">Em andamento</div><div class="v">${andamento.length}</div></div>
+      <div class="kpi"><div class="r">Entregues</div><div class="v">${ps.length - andamento.length}</div></div>
+      <div class="kpi"><div class="r">Com relatório</div><div class="v">${comRel}</div></div></div>
+    <div class="filtros"><button class="chip" data-f="andamento" aria-pressed="${filtro === 'andamento'}">Em andamento (${andamento.length})</button>
+      <button class="chip" data-f="todos" aria-pressed="${filtro === 'todos'}">Todos (${ps.length})</button></div>
+    ${lista.length ? lista.map(card).join('') : `<div class="vazio">${filtro === 'andamento' && ps.length ? 'Nenhuma importação em andamento. Veja "Todos".' : 'Nenhuma importação por aqui ainda.'}</div>`}`;
+  el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; render(); });
+  el.querySelectorAll('[data-pdf]').forEach(b => b.onclick = () => baixar(Number(b.dataset.id), b.dataset.pdf, b));
+}
+function card(p) {
+  const e = etapa(p);
+  const et = (nome, prev, ef) => `<div class="etapa ${ef ? 'feito' : ''}"><b>${nome}</b><span class="d">${ef ? 'em ' + data(ef) : prev ? 'previsto ' + data(prev) : 'a definir'}</span></div>`;
+  const rel = tipo => {
+    const d = p[tipo]; if (!d) return '';
+    const r = SmarthubPVI.calcular(d);
+    return `<div class="rel ${tipo}"><div class="t"><span>${tipo.toUpperCase()}</span>${tipo === 'pvi' ? 'Prévia de Valores de Importação' : 'Relatório Final de Importação'}</div>
+      <div class="n"><div>Total da operação<b>${R(r.total)}</b></div><div>Fator<b>${F4(r.fator)}</b></div>${r.fatorCred != null ? `<div>Com créditos<b>${F4(r.fatorCred)}</b></div>` : ''}</div>
+      <div class="sub">Relatório de ${data(d.data)}</div>
+      <button class="btn-pri ${tipo === 'rfi' ? 'btn-rfi' : ''}" data-pdf="${tipo}" data-id="${p.id}">Baixar PDF</button></div>`;
+  };
+  const dado = (r, v) => v ? `<div><div class="r">${r}</div><div class="v">${esc(v)}</div></div>` : '';
+  return `<div class="proc">
+    <div class="proc-topo"><div><h2>${esc(p.mercadoria || 'Importação')}</h2><div class="exp">${esc(p.exportador || '')}</div></div><span class="tag ${e.cls}">${e.nome}</span></div>
+    <div class="dados">${dado('Modal', [p.modal, p.equipamento].filter(Boolean).join(' · '))}${dado('Rota', p.origem || p.destino ? `${p.origem || '—'} → ${p.destino || '—'}` : '')}${dado('BL / AWB', p.bl)}${dado('DUIMP', p.duimp)}</div>
+    <div class="etapas">${et('Embarque', p.embarque_prev, p.embarque)}${et('Chegada ao Brasil', p.chegada_prev, p.chegada)}${et('Entrega', p.entrega_prev, p.entrega)}</div>
+    ${p.pvi || p.rfi ? `<div class="rels">${rel('pvi')}${rel('rfi')}</div>` : '<div class="sem-rel">Os relatórios de valores (PVI e RFI) aparecem aqui quando forem liberados.</div>'}
+  </div>`;
+}
+let LOGO = null;
+async function baixar(id, tipo, btn) {
+  const p = dados.processos.find(x => x.id === id), txt = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Gerando…';
+  try {
+    if (!window.jspdf) await new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.onload = ok; s.onerror = () => erro(new Error('falha ao carregar')); document.head.appendChild(s); });
+    if (!LOGO) LOGO = await fetch('../smarthub-logo.jpg').then(r => r.blob()).then(b => new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); })).catch(() => null);
+    const doc = SmarthubPVI.pdf(window.jspdf.jsPDF, p[tipo], { tipo, logo: LOGO, previa: tipo === 'rfi' ? p.pvi : null });
+    doc.save(SmarthubPVI.nomeArquivo(p[tipo], tipo));
+  } catch (e) { alert('Não foi possível gerar o PDF agora. Tente de novo em instantes.'); }
+  finally { btn.disabled = false; btn.textContent = txt; }
+}
+
+async function carregar() {
+  $('#telaLogin').hidden = true; $('#app').hidden = false;
+  const { data: { user } } = await sb.auth.getUser();
+  $('#emailUsuario').textContent = user ? user.email : '';
+  const { data: d, error } = await sb.rpc('smarthub_portal');
+  if (error || !d) {
+    $('#conteudo').innerHTML = `<div class="vazio">${error ? 'Não foi possível carregar agora. Tente de novo em instantes.' : 'Este acesso não está liberado. Fale com a sua consultora Smarthub.'}</div>`;
+    return;
+  }
+  dados = d;
+  $('#nomeCliente').textContent = (d.cliente && (d.cliente.razao_social || d.cliente.nome)) || '';
+  render();
+}
+function mostrarLogin() { $('#app').hidden = true; $('#telaLogin').hidden = false; setTimeout(() => $('#lEmail').focus(), 50); }
+$('#formLogin').onsubmit = async ev => {
+  ev.preventDefault(); $('#lErro').textContent = ''; const b = $('#lEntrar'); b.disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $('#lEmail').value.trim(), password: $('#lSenha').value });
+  b.disabled = false;
+  if (error) { $('#lErro').textContent = /invalid/i.test(error.message) ? 'E-mail ou senha incorretos.' : 'Não foi possível entrar agora.'; return; }
+  carregar();
+};
+$('#btnSair').onclick = async () => { await sb.auth.signOut(); dados = null; $('#conteudo').innerHTML = ''; mostrarLogin(); };
+$('#btnSenha').onclick = () => {
+  const m = document.createElement('div'); m.className = 'modal-fundo';
+  m.innerHTML = `<form class="caixa"><h2>Trocar senha</h2><p>Use pelo menos 8 caracteres.</p>
+    <label class="campo"><span>Nova senha</span><input type="password" id="s1" autocomplete="new-password" required minlength="8"></label>
+    <label class="campo"><span>Repita a nova senha</span><input type="password" id="s2" autocomplete="new-password" required minlength="8"></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" id="sCanc">Cancelar</button><button class="btn-pri" type="submit" style="width:auto">Salvar</button></div>
+    <div class="erro" id="sErro"></div></form>`;
+  document.body.appendChild(m);
+  m.querySelector('#sCanc').onclick = () => m.remove();
+  m.querySelector('form').onsubmit = async ev => {
+    ev.preventDefault(); const a = m.querySelector('#s1').value, b = m.querySelector('#s2').value;
+    if (a !== b) return m.querySelector('#sErro').textContent = 'As senhas não são iguais.';
+    const { error } = await sb.auth.updateUser({ password: a });
+    if (error) return m.querySelector('#sErro').textContent = 'Não foi possível trocar: ' + error.message;
+    m.querySelector('form').innerHTML = '<h2>Senha trocada</h2><p class="ok">Use a nova senha no próximo acesso.</p><button class="btn-pri" type="button" id="sOk">OK</button>';
+    m.querySelector('#sOk').onclick = () => m.remove();
+  };
+};
+
+(async () => {
+  if (!CFG.SUPABASE_URL || !window.supabase) { document.body.innerHTML = '<div class="vazio" style="margin:40px 16px">Portal indisponível no momento.</div>'; return; }
+  sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_CHAVE_PUBLICA, { auth: { storageKey: 'smarthub-cliente' } });
+  const { data } = await sb.auth.getSession();
+  if (data.session) carregar(); else mostrarLogin();
+})();
+</script>
+</body>
+</html>
